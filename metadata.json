@@ -1,0 +1,6 @@
+{
+  "name": "Sara AI",
+  "description": "Privacy-first offline personal AI assistant powered by on-device LiteRT neural inference, AES-256 encrypted local memory, adaptive emotions, voice automation, and device management.",
+  "requestFramePermissions": ["RECORD_AUDIO"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

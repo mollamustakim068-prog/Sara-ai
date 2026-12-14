@@ -1,0 +1,101 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user profile, assistant identity lock, and voice persona preference",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID owning this profile"
+        },
+        "email": {
+          "type": "string",
+          "description": "Google account email address"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User display name"
+        },
+        "voicePersona": {
+          "type": "string",
+          "enum": ["SARA", "VENOM"],
+          "description": "Selected AI voice persona"
+        },
+        "assistantName": {
+          "type": "string",
+          "description": "Bound assistant name"
+        },
+        "nameLocked": {
+          "type": "boolean",
+          "description": "Whether 1-time name customization is sealed"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of profile creation (FieldValue.serverTimestamp())"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of latest update (FieldValue.serverTimestamp())"
+        }
+      },
+      "required": ["userId", "email", "displayName", "voicePersona", "assistantName", "nameLocked", "createdAt", "updatedAt"]
+    },
+    "LicenseEntitlement": {
+      "title": "LicenseEntitlement",
+      "description": "Free 4-day (10 min/day) usage meter and promo code Pro unlock status",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID owning this license"
+        },
+        "planTier": {
+          "type": "string",
+          "enum": ["FREE_TRIAL", "PRO_PROMO"],
+          "description": "Current license tier"
+        },
+        "promoCodeHash": {
+          "type": "string",
+          "description": "SHA-256 hash of redeemed promo code when upgraded"
+        },
+        "trialStartAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Immutable server timestamp when 4-day free trial began"
+        },
+        "dailyDate": {
+          "type": "string",
+          "description": "Calendar day string YYYY-MM-DD for daily 10-minute quota"
+        },
+        "dailyUsedSeconds": {
+          "type": "integer",
+          "description": "Active seconds consumed today under free trial"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of creation"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of latest meter sync"
+        }
+      },
+      "required": ["userId", "planTier", "promoCodeHash", "trialStartAt", "dailyDate", "dailyUsedSeconds", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Per-user profile and assistant preferences isolated by UID"
+    },
+    "/users/{userId}/entitlements/{entitlementId}": {
+      "schema": { "$ref": "#/entities/LicenseEntitlement" },
+      "description": "Per-user trial usage metering and promo unlock state"
+    }
+  }
+}

@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">Sara AI</string>
+    <string name="device_admin_label">Sara AI Device Security</string>
+    <string name="device_admin_description">Allows Sara AI to lock the screen on voice or assistant command while keeping your data strictly offline.</string>
+    <string name="accessibility_service_label">Sara AI System Automation</string>
+    <string name="accessibility_service_description">Enables Sara AI to execute hands-free system navigation, lock screen, notifications, and quick settings automation offline.</string>
+    <string name="notification_channel_active">Sara AI Always-Active Engine</string>
+</resources>
